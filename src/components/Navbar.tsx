@@ -25,14 +25,14 @@ export default function Navbar({ isDarkMode, toggleDarkMode }: NavbarProps) {
     <nav className="fixed w-full z-50 top-0 left-0 bg-white/70 dark:bg-dark-900/70 backdrop-blur-xl border-b border-white/20 dark:border-white/10 shadow-sm transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
-          <Link to="/" className="flex items-center space-x-3 group">
+          <Link to="/" className="flex items-center space-x-2 sm:space-x-3 group">
             <div className="relative">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary-600 to-secondary-600 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-300"></div>
-              <div className="relative bg-white dark:bg-dark-800 p-2 rounded-xl border border-gray-100 dark:border-dark-700 shadow-sm group-hover:scale-105 transition-transform duration-300">
-                <Bot className="text-primary-600 dark:text-primary-400 w-6 h-6" />
+              <div className="relative bg-white dark:bg-dark-800 p-1.5 sm:p-2 rounded-xl border border-gray-100 dark:border-dark-700 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                <Bot className="text-primary-600 dark:text-primary-400 w-5 h-5 sm:w-6 sm:h-6" />
               </div>
             </div>
-            <span className="text-2xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary-700 via-primary-600 to-secondary-600 dark:from-primary-400 dark:via-primary-300 dark:to-secondary-400">
+            <span className="text-xl sm:text-2xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary-700 via-primary-600 to-secondary-600 dark:from-primary-400 dark:via-primary-300 dark:to-secondary-400">
               SMIU Assistant
             </span>
           </Link>
@@ -112,16 +112,16 @@ export default function Navbar({ isDarkMode, toggleDarkMode }: NavbarProps) {
           </div>
 
           {/* Mobile Menu Button & Theme Toggle */}
-          <div className="md:hidden flex items-center space-x-4">
+          <div className="md:hidden flex items-center space-x-2">
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-all"
+              className="p-2 rounded-xl text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all"
             >
-              {isDarkMode ? <Sun size={22} /> : <Moon size={22} />}
+              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all"
+              className="p-2 rounded-xl text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>

@@ -14,25 +14,6 @@ const FAQ = lazy(() => import('./pages/FAQ'));
 const Admin = lazy(() => import('./pages/Admin'));
 const Login = lazy(() => import('./pages/Login'));
 
-// Loading component
-const PageLoader = () => (
-  <div className="flex items-center justify-center min-h-screen bg-white dark:bg-dark-900 transition-colors duration-300">
-    <motion.div
-      animate={{
-        scale: [1, 1.2, 1],
-        rotate: [0, 180, 360],
-      }}
-      transition={{
-        duration: 2,
-        ease: "easeInOut",
-        times: [0, 0.5, 1],
-        repeat: Infinity,
-      }}
-      className="w-12 h-12 border-4 border-primary-600 border-t-transparent rounded-full"
-    />
-  </div>
-);
-
 // Scroll to top on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -54,16 +35,16 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="popLayout" initial={false}>
       <Routes location={location} key={location.pathname}>
         <Route
           path="/"
           element={
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
             >
               <Home />
             </motion.div>
@@ -73,10 +54,10 @@ function AnimatedRoutes() {
           path="/about"
           element={
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
             >
               <About />
             </motion.div>
@@ -86,10 +67,10 @@ function AnimatedRoutes() {
           path="/contact"
           element={
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
             >
               <Contact />
             </motion.div>
@@ -99,10 +80,10 @@ function AnimatedRoutes() {
           path="/faq"
           element={
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
             >
               <FAQ />
             </motion.div>
@@ -112,10 +93,10 @@ function AnimatedRoutes() {
           path="/login"
           element={
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
             >
               <Login />
             </motion.div>
@@ -126,10 +107,10 @@ function AnimatedRoutes() {
           element={
             <ProtectedRoute>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, ease: "easeInOut" }}
               >
                 <Admin />
               </motion.div>
@@ -178,18 +159,18 @@ export default function App() {
   return (
     <AuthProvider>
       <Router>
-        <Suspense fallback={<PageLoader />}>
-          <div className="min-h-screen bg-white dark:bg-dark-900 font-sans text-gray-900 dark:text-gray-100 selection:bg-blue-100 dark:selection:bg-blue-900 selection:text-blue-600 dark:selection:text-blue-300 transition-colors duration-300">
-            <ScrollProgress />
-            <ScrollToTop />
-            <Navbar isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
-            <main>
+        <div className="min-h-screen bg-white dark:bg-dark-900 font-sans text-gray-900 dark:text-gray-100 selection:bg-blue-100 dark:selection:bg-blue-900 selection:text-blue-600 dark:selection:text-blue-300 transition-colors duration-300">
+          <ScrollProgress />
+          <ScrollToTop />
+          <Navbar isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
+          <main>
+            <Suspense fallback={null}>
               <AnimatedRoutes />
-            </main>
-            <Footer />
-            <ChatWidget />
-          </div>
-        </Suspense>
+            </Suspense>
+          </main>
+          <Footer />
+          <ChatWidget />
+        </div>
       </Router>
     </AuthProvider>
   );

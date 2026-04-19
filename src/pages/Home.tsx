@@ -189,14 +189,14 @@ export default function Home() {
               <span>SMIU's Official AI Assistant</span>
             </motion.div>
             
-            <h1 className="text-5xl md:text-7xl lg:text-9xl font-black text-white leading-none tracking-tighter">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-none tracking-tighter">
               SMIU Smart <br />
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-400 via-secondary-400 to-primary-300">
                 AI Assistant
               </span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto font-medium tracking-wide">
+            <p className="text-lg md:text-2xl text-gray-300 max-w-2xl mx-auto font-medium tracking-wide px-4">
               Your 24/7 AI-powered university support system
             </p>
 
@@ -204,12 +204,12 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-12"
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pt-8 sm:pt-12 px-4"
             >
               <motion.button
                 whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(100, 145, 255, 0.4)" }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto px-12 py-5 bg-gradient-to-r from-primary-600 to-secondary-600 text-white rounded-[2rem] font-bold text-xl shadow-2xl flex items-center justify-center space-x-4 group relative overflow-hidden"
+                className="w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-gradient-to-r from-primary-600 to-secondary-600 text-white rounded-[2rem] font-bold text-lg sm:text-xl shadow-2xl flex items-center justify-center space-x-3 sm:space-x-4 group relative overflow-hidden"
               >
                 <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <MessageCircle size={24} className="group-hover:rotate-12 transition-transform" />
@@ -219,7 +219,7 @@ export default function Home() {
               <motion.button
                 whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto px-12 py-5 bg-white/5 backdrop-blur-md border border-white/20 text-white rounded-[2rem] font-bold text-xl flex items-center justify-center space-x-4 hover:border-white/40 transition-all duration-300"
+                className="w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-white/5 backdrop-blur-md border border-white/20 text-white rounded-[2rem] font-bold text-lg sm:text-xl flex items-center justify-center space-x-3 sm:space-x-4 hover:border-white/40 transition-all duration-300"
               >
                 <span>Explore Features</span>
                 <ChevronRight size={24} />
@@ -299,14 +299,14 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
-                className="relative z-10 bg-white dark:bg-dark-800 p-12 rounded-[3rem] border border-gray-100 dark:border-dark-700 shadow-xl text-center group hover:border-primary-500 transition-all duration-500"
+                className="relative z-10 bg-white dark:bg-dark-800 p-8 sm:p-12 rounded-[2.5rem] sm:rounded-[3rem] border border-gray-100 dark:border-dark-700 shadow-xl text-center group hover:border-primary-500 transition-all duration-500"
               >
-                <div className="w-24 h-24 bg-gradient-to-br from-primary-600 to-secondary-600 rounded-[2rem] flex items-center justify-center mx-auto mb-10 text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-2xl shadow-primary-500/20">
-                  <step.icon size={48} />
+                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-primary-600 to-secondary-600 rounded-[1.5rem] sm:rounded-[2rem] flex items-center justify-center mx-auto mb-8 sm:mb-10 text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-2xl shadow-primary-500/20">
+                  <step.icon size={40} className="sm:size-12" />
                 </div>
-                <h3 className="text-3xl font-black text-dark-900 dark:text-white mb-6 tracking-tight">{step.title}</h3>
-                <p className="text-gray-500 dark:text-gray-400 text-xl leading-relaxed font-medium">{step.description}</p>
-                <div className="absolute -top-6 -right-6 w-16 h-16 bg-white dark:bg-dark-700 rounded-full flex items-center justify-center text-primary-600 dark:text-primary-400 text-2xl font-black border-8 border-gray-50 dark:border-dark-900 shadow-2xl transition-colors duration-300">
+                <h3 className="text-2xl sm:text-3xl font-black text-dark-900 dark:text-white mb-4 sm:mb-6 tracking-tight">{step.title}</h3>
+                <p className="text-gray-500 dark:text-gray-400 text-lg sm:text-xl leading-relaxed font-medium">{step.description}</p>
+                <div className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 w-12 h-12 sm:w-16 sm:h-16 bg-white dark:bg-dark-700 rounded-full flex items-center justify-center text-primary-600 dark:text-primary-400 text-xl sm:text-2xl font-black border-4 sm:border-8 border-gray-50 dark:border-dark-900 shadow-2xl transition-colors duration-300">
                   {i + 1}
                 </div>
               </motion.div>
@@ -435,7 +435,7 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative rounded-[3rem] overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-purple-800 p-12 md:p-24 text-center text-white"
+            className="relative rounded-[2.5rem] sm:rounded-[3rem] overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-purple-800 p-8 sm:p-16 md:p-24 text-center text-white"
           >
             {/* Animated Background Blobs */}
             <motion.div
@@ -445,7 +445,7 @@ export default function Home() {
                 y: [0, -30, 0]
               }}
               transition={{ duration: 10, repeat: Infinity }}
-              className="absolute top-0 right-0 w-96 h-96 bg-white/10 blur-[100px] rounded-full"
+              className="absolute top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-white/10 blur-[100px] rounded-full"
             />
             <motion.div
               animate={{ 
@@ -454,14 +454,14 @@ export default function Home() {
                 y: [0, 30, 0]
               }}
               transition={{ duration: 8, repeat: Infinity }}
-              className="absolute bottom-0 left-0 w-96 h-96 bg-purple-400/10 blur-[100px] rounded-full"
+              className="absolute bottom-0 left-0 w-64 h-64 sm:w-96 sm:h-96 bg-purple-400/10 blur-[100px] rounded-full"
             />
 
-            <div className="relative z-10 max-w-3xl mx-auto space-y-8">
-              <h2 className="text-4xl md:text-7xl font-black leading-tight">
+            <div className="relative z-10 max-w-3xl mx-auto space-y-6 sm:space-y-8">
+              <h2 className="text-3xl sm:text-5xl md:text-7xl font-black leading-tight">
                 Start using SMIU AI Assistant today
               </h2>
-              <p className="text-xl text-blue-100/80 font-medium">
+              <p className="text-lg sm:text-xl text-blue-100/80 font-medium">
                 Join thousands of students and get instant support for all your university needs.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
@@ -472,7 +472,7 @@ export default function Home() {
                     boxShadow: ["0 0 0px rgba(255,255,255,0)", "0 0 20px rgba(255,255,255,0.4)", "0 0 0px rgba(255,255,255,0)"]
                   }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="w-full sm:w-auto px-12 py-5 bg-white text-blue-600 rounded-2xl font-black text-xl shadow-2xl flex items-center justify-center space-x-3"
+                  className="w-full sm:w-auto px-10 py-4 sm:px-12 sm:py-5 bg-white text-blue-600 rounded-2xl font-black text-lg sm:text-xl shadow-2xl flex items-center justify-center space-x-3"
                 >
                   <MessageCircle size={24} />
                   <span>Open Chatbot</span>

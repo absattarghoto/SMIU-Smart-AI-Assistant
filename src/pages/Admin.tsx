@@ -112,19 +112,19 @@ export default function Admin() {
   return (
     <div className="min-h-screen bg-neutral-50 dark:bg-dark-900 font-sans selection:bg-primary-100 dark:selection:bg-primary-900/30 selection:text-primary-700 dark:selection:text-primary-300 transition-colors duration-300">
       {/* Premium Header/Banner */}
-      <div className="bg-white dark:bg-dark-800 border-b border-neutral-200 dark:border-dark-700 sticky top-0 z-30 px-6 py-4 flex items-center justify-between transition-colors duration-300">
-        <div className="flex items-center space-x-4">
-          <div className="bg-gradient-to-br from-primary-600 to-secondary-600 p-2.5 rounded-2xl shadow-lg shadow-primary-200 dark:shadow-none">
-            <ShieldCheck className="text-white w-6 h-6" />
+      <div className="bg-white dark:bg-dark-800 border-b border-neutral-200 dark:border-dark-700 sticky top-0 z-30 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between transition-colors duration-300">
+        <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="bg-gradient-to-br from-primary-600 to-secondary-600 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl shadow-lg shadow-primary-200 dark:shadow-none">
+            <ShieldCheck className="text-white w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-black text-neutral-900 dark:text-white tracking-tight">Administrative Portal</h1>
-            <p className="text-[10px] text-primary-600 dark:text-primary-400 font-black uppercase tracking-[0.2em]">Knowledge Management</p>
+            <h1 className="text-lg sm:text-xl font-black text-neutral-900 dark:text-white tracking-tight leading-none sm:leading-normal">Admin Portal</h1>
+            <p className="text-[8px] sm:text-[10px] text-primary-600 dark:text-primary-400 font-black uppercase tracking-[0.2em]">Management</p>
           </div>
         </div>
 
-        <div className="flex items-center space-x-4">
-          <div className="hidden md:flex items-center space-x-1 px-3 py-1.5 bg-neutral-100 dark:bg-dark-700 rounded-full text-neutral-600 dark:text-gray-300 text-xs font-bold border border-neutral-200 dark:border-dark-600 transition-colors">
+        <div className="flex items-center space-x-2 sm:space-x-4">
+          <div className="hidden lg:flex items-center space-x-1 px-3 py-1.5 bg-neutral-100 dark:bg-dark-700 rounded-full text-neutral-600 dark:text-gray-300 text-xs font-bold border border-neutral-200 dark:border-dark-600 transition-colors">
             <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse mr-1" />
             System Live
           </div>
@@ -132,69 +132,69 @@ export default function Admin() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setIsAdding(true)}
-            className="flex items-center space-x-2 px-5 py-2.5 bg-neutral-950 dark:bg-white dark:text-dark-900 text-white rounded-xl font-bold shadow-xl shadow-neutral-200 dark:shadow-none hover:bg-neutral-900 dark:hover:bg-gray-100 transition-all text-sm"
+            className="flex items-center space-x-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-neutral-950 dark:bg-white dark:text-dark-900 text-white rounded-lg sm:rounded-xl font-bold shadow-xl shadow-neutral-200 dark:shadow-none hover:bg-neutral-900 dark:hover:bg-gray-100 transition-all text-xs sm:text-sm"
           >
-            <Plus size={18} />
+            <Plus size={16} className="sm:size-[18px]" />
             <span>Add Entry</span>
           </motion.button>
         </div>
       </div>
 
-      <main className="max-w-[1400px] mx-auto p-6 lg:p-10 space-y-10">
+      <main className="max-w-[1400px] mx-auto p-4 sm:p-6 lg:p-10 space-y-8 sm:space-y-10">
         {/* Hero & Stats Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-center">
+          <div className="lg:col-span-2 space-y-3 sm:space-y-4">
             <motion.h2 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white leading-[1.1] tracking-tighter"
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white leading-[1.1] tracking-tighter"
             >
               Control your <br />
               <span className="text-gradient">
                 AI Knowledge Base
               </span>
             </motion.h2>
-            <p className="text-neutral-500 dark:text-gray-400 text-lg max-w-xl font-medium leading-relaxed">
+            <p className="text-neutral-500 dark:text-gray-400 text-base sm:text-lg max-w-xl font-medium leading-relaxed">
               Manage the core intelligence of your university's AI assistant. 
               Train the chatbot with precise data in a premium interface.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-white dark:bg-dark-800 p-6 rounded-[2rem] border border-neutral-200 dark:border-dark-700 shadow-sm space-y-2 group hover:border-primary-300 dark:hover:border-primary-500 transition-all">
-              <div className="w-10 h-10 bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-xl flex items-center justify-center group-hover:bg-primary-600 dark:group-hover:bg-primary-500 group-hover:text-white transition-all">
-                <FileText size={20} />
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="bg-white dark:bg-dark-800 p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-neutral-200 dark:border-dark-700 shadow-sm space-y-2 group hover:border-primary-300 dark:hover:border-primary-500 transition-all">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-lg sm:rounded-xl flex items-center justify-center group-hover:bg-primary-600 dark:group-hover:bg-primary-500 group-hover:text-white transition-all">
+                <FileText size={16} className="sm:size-5" />
               </div>
-              <p className="text-neutral-400 dark:text-gray-500 text-xs font-bold uppercase tracking-widest">Total FAQs</p>
-              <h4 className="text-2xl font-bold text-neutral-900 dark:text-white">
+              <p className="text-neutral-400 dark:text-gray-500 text-[8px] sm:text-xs font-bold uppercase tracking-widest">Total FAQs</p>
+              <h4 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white">
                 {filteredFaqs.length}
               </h4>
             </div>
-            <div className="bg-white dark:bg-dark-800 p-6 rounded-[2rem] border border-neutral-200 dark:border-dark-700 shadow-sm space-y-2 group hover:border-secondary-300 dark:hover:border-secondary-500 transition-all">
-              <div className="w-10 h-10 bg-secondary-50 dark:bg-secondary-900/30 text-secondary-600 dark:text-secondary-400 rounded-xl flex items-center justify-center group-hover:bg-secondary-600 dark:group-hover:bg-secondary-500 group-hover:text-white transition-all">
-                <Bot size={20} />
+            <div className="bg-white dark:bg-dark-800 p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-neutral-200 dark:border-dark-700 shadow-sm space-y-2 group hover:border-secondary-300 dark:hover:border-secondary-500 transition-all">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-secondary-50 dark:bg-secondary-900/30 text-secondary-600 dark:text-secondary-400 rounded-lg sm:rounded-xl flex items-center justify-center group-hover:bg-secondary-600 dark:group-hover:bg-secondary-500 group-hover:text-white transition-all">
+                <Bot size={16} className="sm:size-5" />
               </div>
-              <p className="text-neutral-400 dark:text-gray-500 text-xs font-bold uppercase tracking-widest">AI Status</p>
-              <h4 className="text-2xl font-bold text-neutral-900 dark:text-white">Active</h4>
+              <p className="text-neutral-400 dark:text-gray-500 text-[8px] sm:text-xs font-bold uppercase tracking-widest">AI Status</p>
+              <h4 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white">Active</h4>
             </div>
           </div>
         </div>
 
         {/* Data Management Section */}
-        <div className="bg-white dark:bg-dark-800 rounded-[2.5rem] border border-neutral-200 dark:border-dark-700 shadow-sm overflow-hidden flex flex-col transition-colors duration-300">
+        <div className="bg-white dark:bg-dark-800 rounded-[1.5rem] sm:rounded-[2.5rem] border border-neutral-200 dark:border-dark-700 shadow-sm overflow-hidden flex flex-col transition-colors duration-300">
           {/* Table Toolbar */}
-          <div className="p-8 border-b border-neutral-100 dark:border-dark-700 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="relative flex-1 max-w-xl">
-              <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-gray-500" size={18} />
+          <div className="p-4 sm:p-8 border-b border-neutral-100 dark:border-dark-700 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+            <div className="relative flex-1 max-w-xl w-full">
+              <Search className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-gray-500" size={16} sm:size={18} />
               <input
                 type="text"
-                placeholder="Filter knowledge database..."
+                placeholder="Filter database..."
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-14 pr-6 py-4 bg-neutral-50 dark:bg-dark-900 border border-neutral-200 dark:border-dark-700 rounded-2xl dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-primary-600/5 dark:focus:ring-primary-900/10 focus:border-primary-600/30 dark:focus:border-primary-500 transition-all text-neutral-700 font-medium"
+                className="w-full pl-10 sm:pl-14 pr-4 sm:pr-6 py-3 sm:py-4 bg-neutral-50 dark:bg-dark-900 border border-neutral-200 dark:border-dark-700 rounded-xl sm:rounded-2xl dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-primary-600/5 dark:focus:ring-primary-900/10 focus:border-primary-600/30 dark:focus:border-primary-500 transition-all text-sm sm:text-base text-neutral-700 font-medium"
               />
             </div>
             

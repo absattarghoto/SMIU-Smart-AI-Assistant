@@ -154,14 +154,14 @@ export default function About() {
               <span>Redefining Campus Support</span>
             </motion.div>
             
-            <h1 className="text-6xl md:text-8xl font-black text-gray-900 dark:text-white leading-tight">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-gray-900 dark:text-white leading-tight">
               The Future of <br />
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400">
                 SMIU Intelligence
               </span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-medium leading-relaxed">
+            <p className="text-lg md:text-2xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-medium leading-relaxed px-4">
               Empowering the Sindh Madressatul Islam University community with next-gen AI assistance.
             </p>
           </motion.div>
@@ -169,28 +169,28 @@ export default function About() {
       </section>
 
       {/* --- MISSION SECTION --- */}
-      <section className="py-32 px-4 bg-white dark:bg-dark-900 transition-colors duration-300">
+      <section className="py-20 sm:py-32 px-4 bg-white dark:bg-dark-900 transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="space-y-8"
+              className="space-y-6 sm:space-y-8"
             >
               <div className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold tracking-wider uppercase text-sm">
                 <Target size={20} /> Our Mission
               </div>
-              <h2 className="text-4xl md:text-6xl font-black leading-tight text-gray-900 dark:text-white">
+              <h2 className="text-3xl sm:text-5xl md:text-6xl font-black leading-tight text-gray-900 dark:text-white">
                 Bridging Information <br /> 
                 <span className="text-blue-600 dark:text-blue-400">With Technology</span>
               </h2>
-              <p className="text-xl text-gray-500 dark:text-gray-400 leading-relaxed">
+              <p className="text-lg sm:text-xl text-gray-500 dark:text-gray-400 leading-relaxed">
                 The SMIU Smart AI Assistant was created to solve a fundamental problem: the time-consuming process of accessing university information. We've built a platform that understands student needs and provides instant solutions.
               </p>
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {['24/7 Availability', 'Instant Multi-topic Support', 'Verified Official Data'].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 text-gray-700 dark:text-gray-300 font-semibold">
+                  <div key={i} className="flex items-center gap-3 text-gray-700 dark:text-gray-300 font-semibold text-base sm:text-lg">
                     <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
                       <CheckCircle size={16} />
                     </div>
@@ -278,7 +278,7 @@ export default function About() {
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">Meet the Visionaries</h2>
             <p className="text-xl text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">The dedicated team behind the SMIU Smart AI Assistant project.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
             {team.map((member, i) => (
               <motion.div
                 key={i}
@@ -288,14 +288,14 @@ export default function About() {
                 transition={{ delay: i * 0.1 }}
                 className="group"
               >
-                <div className="relative mb-8">
-                  <div className="absolute inset-0 bg-blue-600 rounded-[40px] rotate-6 group-hover:rotate-12 transition-transform duration-500 opacity-10" />
-                  <img src={member.image} alt={member.name} className="relative w-full h-80 object-cover rounded-[32px] shadow-2xl transition-transform duration-500 group-hover:-translate-y-4" />
+                <div className="relative mb-6 sm:mb-8">
+                  <div className="absolute inset-0 bg-blue-600 rounded-[2.5rem] sm:rounded-[40px] rotate-3 sm:rotate-6 group-hover:rotate-6 sm:group-hover:rotate-12 transition-transform duration-500 opacity-10" />
+                  <img src={member.image} alt={member.name} className="relative w-full h-64 sm:h-80 object-cover rounded-[2rem] sm:rounded-[32px] shadow-2xl transition-transform duration-500 group-hover:-translate-y-4" />
                 </div>
                 <div className="text-center space-y-2">
-                  <h3 className="text-2xl font-black text-gray-900 dark:text-white">{member.name}</h3>
+                  <h3 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white">{member.name}</h3>
                   <p className="text-blue-600 dark:text-blue-400 font-bold uppercase tracking-widest text-xs">{member.role}</p>
-                  <p className="text-gray-500 dark:text-gray-400 font-medium">{member.desc}</p>
+                  <p className="text-gray-500 dark:text-gray-400 font-medium text-sm sm:text-base">{member.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -349,24 +349,24 @@ export default function About() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="bg-blue-600 rounded-[48px] p-12 md:p-24 text-center text-white relative overflow-hidden"
+            className="bg-blue-600 rounded-[2.5rem] sm:rounded-[48px] p-8 sm:p-16 md:p-24 text-center text-white relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
             
-            <div className="relative z-10 space-y-8">
-              <h2 className="text-4xl md:text-6xl font-black">Ready to experience the future?</h2>
-              <p className="text-xl text-blue-100 max-w-2xl mx-auto font-medium">Join thousands of SMIU students who are already using our AI assistant to navigate their university life.</p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="relative z-10 space-y-6 sm:space-y-8">
+              <h2 className="text-3xl sm:text-5xl md:text-6xl font-black">Ready to experience the future?</h2>
+              <p className="text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto font-medium">Join thousands of SMIU students who are already using our AI assistant to navigate their university life.</p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
                 <Link 
                   to="/" 
-                  className="w-full sm:w-auto px-10 py-5 bg-white text-blue-600 rounded-2xl font-black text-xl shadow-2xl hover:scale-105 transition-transform flex items-center justify-center gap-3"
+                  className="w-full sm:w-auto px-8 py-4 sm:px-10 sm:py-5 bg-white text-blue-600 rounded-2xl font-black text-lg sm:text-xl shadow-2xl hover:scale-105 transition-transform flex items-center justify-center gap-3"
                 >
                   <MessageSquare /> Start Chatting
                 </Link>
                 <Link 
                   to="/faq" 
-                  className="w-full sm:w-auto px-10 py-5 bg-blue-700 text-white rounded-2xl font-black text-xl border border-blue-500 hover:bg-blue-800 transition-colors flex items-center justify-center gap-3"
+                  className="w-full sm:w-auto px-8 py-4 sm:px-10 sm:py-5 bg-blue-700 text-white rounded-2xl font-black text-lg sm:text-xl border border-blue-500 hover:bg-blue-800 transition-colors flex items-center justify-center gap-3"
                 >
                   Get Support <ChevronRight />
                 </Link>

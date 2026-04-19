@@ -185,7 +185,7 @@ export default function Admin() {
           {/* Table Toolbar */}
           <div className="p-4 sm:p-8 border-b border-neutral-100 dark:border-dark-700 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             <div className="relative flex-1 max-w-xl w-full">
-              <Search className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-gray-500" size={16} sm:size={18} />
+              <Search className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-gray-500 sm:size-[18px]" size={16} />
               <input
                 type="text"
                 placeholder="Filter database..."

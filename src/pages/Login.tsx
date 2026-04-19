@@ -41,39 +41,39 @@ export default function Login() {
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-[0.05]"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-5xl px-4 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+      <div className="relative z-10 w-full max-w-4xl px-4 flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
         {/* Left Side: Branding/Inspiration */}
         <motion.div 
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="hidden lg:block flex-1 space-y-8"
+          className="hidden lg:block flex-1 space-y-6"
         >
-          <div className="inline-flex items-center space-x-2 px-6 py-2 rounded-full bg-primary-600/10 dark:bg-primary-600/20 backdrop-blur-md border border-primary-400/30 text-primary-700 dark:text-primary-300 font-bold text-sm">
-            <ShieldCheck size={18} />
+          <div className="inline-flex items-center space-x-2 px-5 py-1.5 rounded-full bg-primary-600/10 dark:bg-primary-600/20 backdrop-blur-md border border-primary-400/30 text-primary-700 dark:text-primary-300 font-bold text-xs">
+            <ShieldCheck size={16} />
             <span>SMIU Administrative Portal</span>
           </div>
           
-          <h1 className="text-6xl font-black text-neutral-900 dark:text-white leading-[1.1] tracking-tighter">
+          <h1 className="text-4xl lg:text-5xl font-black text-neutral-900 dark:text-white leading-[1.1] tracking-tighter">
             Manage your <br />
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-secondary-600 to-primary-500">
               AI Intelligence
             </span>
           </h1>
           
-          <p className="text-xl text-neutral-500 dark:text-gray-400 font-medium leading-relaxed max-w-md">
+          <p className="text-lg text-neutral-500 dark:text-gray-400 font-medium leading-relaxed max-w-sm">
             Securely access the command center to train, monitor, and refine the SMIU Smart AI Assistant.
           </p>
 
           <div className="flex items-center space-x-4">
             <div className="flex -space-x-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="w-12 h-12 rounded-full border-4 border-white dark:border-dark-900 bg-neutral-100 dark:bg-dark-800 flex items-center justify-center overflow-hidden">
+                <div key={i} className="w-10 h-10 rounded-full border-4 border-white dark:border-dark-900 bg-neutral-100 dark:bg-dark-800 flex items-center justify-center overflow-hidden">
                   <img src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="Admin" className="w-full h-full object-cover" />
                 </div>
               ))}
             </div>
-            <p className="text-sm font-bold text-neutral-400 dark:text-gray-500 uppercase tracking-widest">Authorized Access Only</p>
+            <p className="text-[10px] font-bold text-neutral-400 dark:text-gray-500 uppercase tracking-widest">Authorized Access Only</p>
           </div>
         </motion.div>
 
@@ -84,49 +84,49 @@ export default function Login() {
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           className="w-full max-w-md"
         >
-          <div className="bg-white/80 dark:bg-dark-800/80 backdrop-blur-2xl rounded-[3rem] border border-neutral-200/50 dark:border-white/10 shadow-2xl shadow-primary-500/10 overflow-hidden">
-            <div className="p-8 sm:p-12">
-              <div className="flex flex-col items-center mb-10 text-center">
-                <div className="relative mb-6">
+          <div className="bg-white/80 dark:bg-dark-800/80 backdrop-blur-2xl rounded-[2.5rem] border border-neutral-200/50 dark:border-white/10 shadow-2xl shadow-primary-500/10 overflow-hidden">
+            <div className="p-6 sm:p-10">
+              <div className="flex flex-col items-center mb-8 text-center">
+                <div className="relative mb-4">
                   <div className="absolute -inset-4 bg-gradient-to-r from-primary-600 to-secondary-600 rounded-full blur-xl opacity-20 animate-pulse"></div>
-                  <div className="relative bg-gradient-to-br from-primary-600 to-secondary-600 p-5 rounded-2xl shadow-lg">
-                    <Bot className="text-white w-8 h-8" />
+                  <div className="relative bg-gradient-to-br from-primary-600 to-secondary-600 p-4 rounded-2xl shadow-lg">
+                    <Bot className="text-white w-6 h-6" />
                   </div>
                 </div>
-                <h2 className="text-3xl font-black text-neutral-900 dark:text-white tracking-tight">Welcome Back</h2>
-                <p className="text-neutral-500 dark:text-gray-400 mt-2 font-medium">Please enter your admin credentials</p>
+                <h2 className="text-2xl font-black text-neutral-900 dark:text-white tracking-tight">Welcome Back</h2>
+                <p className="text-sm text-neutral-500 dark:text-gray-400 mt-1.5 font-medium">Please enter your admin credentials</p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <label className="text-xs font-black text-neutral-400 dark:text-gray-500 uppercase tracking-[0.2em] ml-1">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-black text-neutral-400 dark:text-gray-500 uppercase tracking-[0.2em] ml-1">
                     Email Address
                   </label>
                   <div className="relative group">
-                    <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-neutral-400 group-focus-within:text-primary-600 transition-colors" size={18} />
+                    <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-neutral-400 group-focus-within:text-primary-600 transition-colors" size={16} />
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full pl-14 pr-6 py-5 bg-neutral-50/50 dark:bg-dark-900/50 border border-neutral-200 dark:border-dark-700 rounded-2xl dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-primary-600/5 dark:focus:ring-primary-900/10 focus:border-primary-600/30 dark:focus:border-primary-500 transition-all font-bold text-sm"
+                      className="w-full pl-12 pr-6 py-4 bg-neutral-50/50 dark:bg-dark-900/50 border border-neutral-200 dark:border-dark-700 rounded-2xl dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-primary-600/5 dark:focus:ring-primary-900/10 focus:border-primary-600/30 dark:focus:border-primary-500 transition-all font-bold text-xs"
                       placeholder="admin@smiu.edu.pk"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs font-black text-neutral-400 dark:text-gray-500 uppercase tracking-[0.2em] ml-1">
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-black text-neutral-400 dark:text-gray-500 uppercase tracking-[0.2em] ml-1">
                     Password
                   </label>
                   <div className="relative group">
-                    <Lock className="absolute left-5 top-1/2 -translate-y-1/2 text-neutral-400 group-focus-within:text-primary-600 transition-colors" size={18} />
+                    <Lock className="absolute left-5 top-1/2 -translate-y-1/2 text-neutral-400 group-focus-within:text-primary-600 transition-colors" size={16} />
                     <input
                       type="password"
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full pl-14 pr-6 py-5 bg-neutral-50/50 dark:bg-dark-900/50 border border-neutral-200 dark:border-dark-700 rounded-2xl dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-primary-600/5 dark:focus:ring-primary-900/10 focus:border-primary-600/30 dark:focus:border-primary-500 transition-all font-bold text-sm"
+                      className="w-full pl-12 pr-6 py-4 bg-neutral-50/50 dark:bg-dark-900/50 border border-neutral-200 dark:border-dark-700 rounded-2xl dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-primary-600/5 dark:focus:ring-primary-900/10 focus:border-primary-600/30 dark:focus:border-primary-500 transition-all font-bold text-xs"
                       placeholder="••••••••"
                     />
                   </div>
@@ -136,10 +136,10 @@ export default function Login() {
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="flex items-center space-x-3 text-red-500 bg-red-50 dark:bg-red-900/20 p-5 rounded-2xl border border-red-100 dark:border-red-900/30"
+                    className="flex items-center space-x-3 text-red-500 bg-red-50 dark:bg-red-900/20 p-4 rounded-2xl border border-red-100 dark:border-red-900/30"
                   >
-                    <AlertCircle size={20} className="flex-shrink-0" />
-                    <span className="text-sm font-bold">{error}</span>
+                    <AlertCircle size={18} className="flex-shrink-0" />
+                    <span className="text-[11px] font-bold">{error}</span>
                   </motion.div>
                 )}
 
@@ -148,26 +148,26 @@ export default function Login() {
                   whileTap={{ scale: 0.98 }}
                   disabled={isLoading}
                   type="submit"
-                  className="relative group w-full overflow-hidden py-5 bg-neutral-950 dark:bg-white text-white dark:text-dark-900 rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="relative group w-full overflow-hidden py-4 bg-neutral-950 dark:bg-white text-white dark:text-dark-900 rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-primary-600 to-secondary-600 opacity-0 group-hover:opacity-10 dark:group-hover:opacity-5 transition-opacity"></div>
                   <div className="relative flex items-center justify-center space-x-2">
                     {isLoading ? (
-                      <div className="w-6 h-6 border-3 border-current border-t-transparent rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                     ) : (
                       <>
-                        <LogIn size={20} />
-                        <span>Access Dashboard</span>
-                        <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                        <LogIn size={18} />
+                        <span className="text-sm">Access Dashboard</span>
+                        <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                       </>
                     )}
                   </div>
                 </motion.button>
               </form>
 
-              <div className="mt-10 pt-8 border-t border-neutral-100 dark:border-dark-700 flex flex-col items-center">
-                <div className="flex items-center space-x-2 text-neutral-400 dark:text-gray-500 text-xs font-bold uppercase tracking-widest">
-                  <Sparkles size={14} />
+              <div className="mt-8 pt-6 border-t border-neutral-100 dark:border-dark-700 flex flex-col items-center">
+                <div className="flex items-center space-x-2 text-neutral-400 dark:text-gray-500 text-[10px] font-bold uppercase tracking-widest">
+                  <Sparkles size={12} />
                   <span>Powered by SMIU Smart AI</span>
                 </div>
               </div>

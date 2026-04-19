@@ -154,13 +154,13 @@ export default function Home() {
                 style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1920")' }}
               />
               <video
-                className="absolute w-full h-full object-cover pointer-events-none"
+                className="absolute w-full h-full object-cover pointer-events-none hidden md:block"
                 src={backgroundVideo}
                 autoPlay
                 muted
                 loop
                 playsInline
-                preload="auto"
+                preload="none"
                 poster="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1920"
               />
             </div>

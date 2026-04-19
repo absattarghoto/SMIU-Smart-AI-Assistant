@@ -290,7 +290,12 @@ export default function About() {
               >
                 <div className="relative mb-6 sm:mb-8">
                   <div className="absolute inset-0 bg-blue-600 rounded-[2.5rem] sm:rounded-[40px] rotate-3 sm:rotate-6 group-hover:rotate-6 sm:group-hover:rotate-12 transition-transform duration-500 opacity-10" />
-                  <img src={member.image} alt={member.name} className="relative w-full h-64 sm:h-80 object-cover rounded-[2rem] sm:rounded-[32px] shadow-2xl transition-transform duration-500 group-hover:-translate-y-4" />
+                  <img 
+                    src={member.image} 
+                    alt={member.name} 
+                    loading="lazy"
+                    className="relative w-full h-64 sm:h-80 object-cover rounded-[2rem] sm:rounded-[32px] shadow-2xl transition-transform duration-500 group-hover:-translate-y-4" 
+                  />
                 </div>
                 <div className="text-center space-y-2">
                   <h3 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white">{member.name}</h3>

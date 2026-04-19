@@ -6,7 +6,6 @@ import {
   Search, 
   Bot, 
   X,
-  Sparkles,
   Save,
   Trash2,
   Edit3,

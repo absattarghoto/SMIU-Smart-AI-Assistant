@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
-import {
-  Bot,
-  Sparkles,
-  MessageCircle,
-  Zap,
-  Users,
-  GraduationCap,
-  ChevronRight,
+import { 
+  Bot, 
+  Sparkles, 
+  MessageCircle, 
+  Zap, 
+  Users, 
+  GraduationCap, 
+  ChevronRight, 
   Search,
   CheckCircle2,
   BookOpen,
@@ -18,6 +18,7 @@ import {
 import { useEffect, useState } from 'react';
 import FeatureCard from '../components/FeatureCard';
 
+
 // --- Components ---
 
 const AnimatedCounter = ({ value, label, suffix = "" }: { value: number, label: string, suffix?: string }) => {
@@ -28,7 +29,7 @@ const AnimatedCounter = ({ value, label, suffix = "" }: { value: number, label: 
     const end = value;
     const duration = 2000;
     const increment = end / (duration / 16);
-
+    
     const timer = setInterval(() => {
       start += increment;
       if (start >= end) {
@@ -43,7 +44,7 @@ const AnimatedCounter = ({ value, label, suffix = "" }: { value: number, label: 
   }, [value]);
 
   return (
-    <motion.div
+    <motion.div 
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -135,23 +136,24 @@ export default function Home() {
       <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 z-0">
-          <motion.div
+          <motion.div 
             style={{ scale: 1 }}
             animate={{ scale: 1.05 }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "linear"
+            transition={{ 
+              duration: 10, 
+              repeat: Infinity, 
+              repeatType: "reverse", 
+              ease: "linear" 
             }}
             className="h-full w-full"
           >
             <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden bg-gray-900">
-
-            
-
-              {/* Optimized Background Video */}
-              <video
+              {/* Fallback Image if Video Fails */}
+              <div 
+                className="absolute inset-0 bg-cover bg-center opacity-50"
+                style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1920")' }}
+              />
+             <video
   className="absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-700"
   autoPlay
   muted
@@ -161,7 +163,7 @@ export default function Home() {
   poster="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1920"
 >
   <source
-    src="https://res.cloudinary.com/dillpkr41/video/upload/q_auto,f_auto,w_1280/background_fyp_vidio_jv0cdg.mp4"
+    src="https://res.cloudinary.com/dillpkr41/video/upload/v1777209557/background_fyp_vidio_jv0cdg_1_vzuxux.mp4"
     type="video/mp4"
   />
 </video>
@@ -190,19 +192,19 @@ export default function Home() {
               <Sparkles size={16} className="animate-pulse" />
               <span>SMIU's Official AI Assistant</span>
             </motion.div>
-
+            
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-none tracking-tighter">
               SMIU Smart <br />
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-400 via-secondary-400 to-primary-300">
                 AI Assistant
               </span>
             </h1>
-
+            
             <p className="text-lg md:text-2xl text-gray-300 max-w-2xl mx-auto font-medium tracking-wide px-4">
               Your 24/7 AI-powered university support system
             </p>
 
-            <motion.div
+            <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
@@ -217,7 +219,7 @@ export default function Home() {
                 <MessageCircle size={24} className="group-hover:rotate-12 transition-transform" />
                 <span>Start Chat</span>
               </motion.button>
-
+              
               <motion.button
                 whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
                 whileTap={{ scale: 0.95 }}
@@ -231,7 +233,7 @@ export default function Home() {
         </div>
 
         {/* Scroll Indicator */}
-        <motion.div
+        <motion.div 
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50"
@@ -257,7 +259,7 @@ export default function Home() {
       {/* Features Section */}
       <section className="py-32 px-4 bg-gray-50/50 dark:bg-dark-800/50 relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <motion.div
+          <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -268,7 +270,7 @@ export default function Home() {
               Experience the future of student support with our state-of-the-art AI technology.
             </p>
           </motion.div>
-
+          
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, i) => (
               <FeatureCard key={feature.title} {...feature} index={i} />
@@ -280,7 +282,7 @@ export default function Home() {
       {/* How It Works */}
       <section className="py-32 px-4 bg-white dark:bg-dark-900 transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <motion.div
+          <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -293,7 +295,7 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-12 relative">
             {/* Connection Line (Desktop) */}
             <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-primary-100 dark:from-primary-900/20 via-primary-400 to-primary-100 dark:to-primary-900/20 -translate-y-1/2 z-0" />
-
+            
             {steps.map((step, i) => (
               <motion.div
                 key={step.title}
@@ -336,7 +338,7 @@ export default function Home() {
                   Our AI assistant is trained on extensive university data to provide precise help across multiple domains.
                 </p>
               </motion.div>
-
+              
               <div className="grid sm:grid-cols-2 gap-6">
                 {useCases.map((useCase, i) => (
                   <motion.div
@@ -393,7 +395,7 @@ export default function Home() {
       {/* Testimonials */}
       <section className="py-32 px-4 bg-white dark:bg-dark-900 overflow-hidden relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <motion.div
+          <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -441,7 +443,7 @@ export default function Home() {
           >
             {/* Animated Background Blobs */}
             <motion.div
-              animate={{
+              animate={{ 
                 scale: [1, 1.2, 1],
                 x: [0, 50, 0],
                 y: [0, -30, 0]
@@ -450,7 +452,7 @@ export default function Home() {
               className="absolute top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-white/10 blur-[100px] rounded-full"
             />
             <motion.div
-              animate={{
+              animate={{ 
                 scale: [1, 1.1, 1],
                 x: [0, -50, 0],
                 y: [0, 30, 0]
@@ -470,7 +472,7 @@ export default function Home() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  animate={{
+                  animate={{ 
                     boxShadow: ["0 0 0px rgba(255,255,255,0)", "0 0 20px rgba(255,255,255,0.4)", "0 0 0px rgba(255,255,255,0)"]
                   }}
                   transition={{ duration: 2, repeat: Infinity }}

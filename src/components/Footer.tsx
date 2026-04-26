@@ -101,7 +101,7 @@ export default function Footer() {
                 <div className="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary-500 transition-colors duration-300">
                   <Phone className="text-primary-400 w-5 h-5 group-hover:text-white" />
                 </div>
-                <span className="text-gray-400 group-hover:text-gray-300 transition-colors">+92 21 99217501-3</span>
+                <span className="text-gray-400 group-hover:text-gray-300 transition-colors">+92 3033322191</span>
               </li>
               <li className="flex items-center space-x-4 group">
                 <div className="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary-500 transition-colors duration-300">

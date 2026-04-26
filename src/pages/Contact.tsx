@@ -52,8 +52,8 @@ export default function Contact() {
                 <div className="space-y-6 sm:space-y-8">
                   {[
                     { icon: MapPin, color: 'blue', title: 'Visit Us', desc: 'Aiwan-e-Tijarat Road, Karachi, Pakistan' },
-                    { icon: Phone, color: 'purple', title: 'Call Us', desc: '+92 21 99217501-3' },
-                    { icon: Mail, color: 'pink', title: 'Email Us', desc: 'info@smiu.edu.pk' },
+                    { icon: Phone, color: 'purple', title: 'Call Us', desc: '+92 3033322191' },
+                    { icon: Mail, color: 'pink', title: 'Email Us', desc: 'asadaliaeiou786@gmailcom' },
                   ].map((item, idx) => (
                     <div key={idx} className="flex items-start space-x-4 sm:space-x-5 group">
                       <div className={`w-12 h-12 sm:w-14 sm:h-14 bg-${item.color}-50 dark:bg-${item.color}-900/20 rounded-2xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-sm`}>
@@ -98,7 +98,7 @@ export default function Contact() {
                       <label className="text-[10px] sm:text-sm font-black text-gray-900 dark:text-gray-200 uppercase tracking-widest ml-1">Full Name</label>
                       <input
                         type="text"
-                        placeholder="John Doe"
+                        placeholder="Asad Ali"
                         className="w-full px-6 sm:px-8 py-4 sm:py-5 bg-gray-50 dark:bg-dark-900/50 border border-gray-100 dark:border-dark-700 rounded-2xl dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-primary-600/10 focus:border-primary-600 dark:focus:border-primary-500 focus:bg-white dark:focus:bg-dark-900 transition-all duration-300 font-medium placeholder:text-gray-400 dark:placeholder:text-gray-600"
                       />
                     </div>
@@ -106,7 +106,7 @@ export default function Contact() {
                       <label className="text-[10px] sm:text-sm font-black text-gray-900 dark:text-gray-200 uppercase tracking-widest ml-1">Email Address</label>
                       <input
                         type="email"
-                        placeholder="john@example.com"
+                        placeholder="asadali@example.com"
                         className="w-full px-6 sm:px-8 py-4 sm:py-5 bg-gray-50 dark:bg-dark-900/50 border border-gray-100 dark:border-dark-700 rounded-2xl dark:text-gray-100 focus:outline-none focus:ring-4 focus:ring-primary-600/10 focus:border-primary-600 dark:focus:border-primary-500 focus:bg-white dark:focus:bg-dark-900 transition-all duration-300 font-medium placeholder:text-gray-400 dark:placeholder:text-gray-600"
                       />
                     </div>

@@ -11,7 +11,6 @@ import {
   Users, 
   HelpCircle
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { INITIAL_FAQS } from '../utils/faqData';
 import type { FAQCategory } from '../utils/faqData';
 
@@ -212,34 +211,7 @@ export default function FAQ() {
         )}
       </section>
 
-      {/* --- CONTACT CTA --- */}
-      <section className="py-24 px-4 bg-white dark:bg-dark-900 transition-colors duration-300">
-        <div className="max-w-5xl mx-auto bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[48px] p-12 md:p-20 relative overflow-hidden text-center text-white shadow-2xl shadow-blue-200 dark:shadow-none transition-colors duration-300">
-          {/* Decorative circles */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-400/20 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl" />
-
-          <div className="relative z-10 space-y-8">
-            <h2 className="text-4xl md:text-6xl font-black">Still have questions?</h2>
-            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-              Our team is here to help you. If you couldn't find your answer, feel free to contact us or use our smart AI assistant.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
-              <Link
-                to="/contact"
-                className="px-10 py-5 bg-white text-blue-600 rounded-[24px] font-black text-lg hover:bg-blue-50 transition-all shadow-xl"
-              >
-                Contact Support
-              </Link>
-              <button
-                className="px-10 py-5 bg-blue-500/30 backdrop-blur-md border border-white/20 text-white rounded-[24px] font-black text-lg hover:bg-white/10 transition-all"
-              >
-                Chat with AI
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+   
     </div>
   );
 }

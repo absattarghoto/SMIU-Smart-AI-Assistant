@@ -1,52 +1,19 @@
-import React from 'react';
-import { motion, useInView } from 'framer-motion';
+
+import { motion} from 'framer-motion';
 import { 
-  Target, 
-  Zap, 
-  Users, 
-  MessageSquare, 
+  Target,  
   CheckCircle, 
   Star,
   Quote,
   Sparkles,
-  ChevronRight,
   Code,
   Globe,
   Award
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import asadAli from '../assets/Asad Ali.jpeg';
 import raheelAhmed from '../assets/Raheel Ahmed.jpeg';
 
-// --- Components ---
 
-const Counter = ({ value, suffix = "" }: { value: number, suffix?: string }) => {
-  const ref = React.useRef(null);
-  const isInView = useInView(ref, { once: true });
-  const [count, setCount] = React.useState(0);
-
-  React.useEffect(() => {
-    if (isInView) {
-      let start = 0;
-      const end = value;
-      const duration = 2000;
-      const increment = end / (duration / 16);
-      
-      const timer = setInterval(() => {
-        start += increment;
-        if (start >= end) {
-          setCount(end);
-          clearInterval(timer);
-        } else {
-          setCount(Math.floor(start));
-        }
-      }, 16);
-      return () => clearInterval(timer);
-    }
-  }, [isInView, value]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-};
 
 // --- Data ---
 
@@ -89,12 +56,7 @@ const team = [
   }
 ];
 
-const stats = [
-  { label: "Active Students", value: 5000, suffix: "+", icon: Users },
-  { label: "Queries Solved", value: 25000, suffix: "+", icon: MessageSquare },
-  { label: "AI Accuracy", value: 98, suffix: "%", icon: Zap },
-  { label: "Student Rating", value: 4.9, suffix: "/5", icon: Star }
-];
+
 
 const testimonials = [
   {
@@ -216,32 +178,7 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* --- STATS SECTION --- */}
-      <section className="py-24 bg-gray-50 dark:bg-dark-800 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="p-10 bg-white dark:bg-dark-700 rounded-[32px] shadow-xl shadow-gray-200/50 dark:shadow-none text-center space-y-2 border border-gray-100 dark:border-dark-600 transition-colors duration-300"
-              >
-                <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <stat.icon size={24} />
-                </div>
-                <div className="text-4xl font-black text-gray-900 dark:text-white">
-                  <Counter value={stat.value} suffix={stat.suffix} />
-                </div>
-                <div className="text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest text-[10px]">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+  
 
       {/* --- CORE VALUES --- */}
       <section className="py-32 px-4 bg-white dark:bg-dark-900 transition-colors duration-300">
@@ -347,43 +284,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* --- CTA SECTION --- */}
-      <section className="py-32 px-4 bg-white dark:bg-dark-900 transition-colors duration-300">
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="bg-blue-600 rounded-[2.5rem] sm:rounded-[48px] p-8 sm:p-16 md:p-24 text-center text-white relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
-            
-            <div className="relative z-10 space-y-6 sm:space-y-8">
-              <h2 className="text-3xl sm:text-5xl md:text-6xl font-black">Ready to experience the future?</h2>
-              <p className="text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto font-medium">Join thousands of SMIU students who are already using our AI assistant to navigate their university life.</p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-                <Link 
-                  to="/" 
-                  className="w-full sm:w-auto px-8 py-4 sm:px-10 sm:py-5 bg-white text-blue-600 rounded-2xl font-black text-lg sm:text-xl shadow-2xl hover:scale-105 transition-transform flex items-center justify-center gap-3"
-                >
-                  <MessageSquare /> Start Chatting
-                </Link>
-                <Link 
-                  to="/faq" 
-                  className="w-full sm:w-auto px-8 py-4 sm:px-10 sm:py-5 bg-blue-700 text-white rounded-2xl font-black text-lg sm:text-xl border border-blue-500 hover:bg-blue-800 transition-colors flex items-center justify-center gap-3"
-                >
-                  Get Support <ChevronRight />
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      <div className="pb-12 text-center text-gray-400 font-medium">
-        © {new Date().getFullYear()} SMIU Smart AI Assistant. All Rights Reserved.
-      </div>
     </div>
   );
 }
